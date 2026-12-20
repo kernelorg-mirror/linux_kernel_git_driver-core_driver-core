@@ -1764,6 +1764,7 @@ static void vhost_vdpa_remove(struct vdpa_device *vdpa)
 static struct vdpa_driver vhost_vdpa_driver = {
 	.driver = {
 		.name	= "vhost_vdpa",
+		.support_driver_override = true,
 	},
 	.probe	= vhost_vdpa_probe,
 	.remove	= vhost_vdpa_remove,
