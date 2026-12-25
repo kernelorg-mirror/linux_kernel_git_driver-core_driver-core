@@ -548,7 +548,10 @@ static struct rpmsg_driver rpmsg_chrdev_driver = {
 	.remove = rpmsg_chrdev_remove,
 	.callback = rpmsg_ept_cb,
 	.id_table = rpmsg_chrdev_id_table,
-	.drv.name = "rpmsg_chrdev",
+	.drv = {
+		.name = "rpmsg_chrdev",
+		.support_driver_override = true,
+	},
 };
 
 static int rpmsg_chrdev_init(void)
